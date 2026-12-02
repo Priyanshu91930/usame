@@ -1,6 +1,9 @@
 {
   "name": "usame-edit-auth",
   "version": "1.0.0",
-  "description": "10-minute session authentication API for USAME admin file editing",
-  "private": true
+  "description": "10-minute session authentication and Email OTP API for USAME",
+  "private": true,
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
 }
