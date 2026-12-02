@@ -50,7 +50,7 @@ module.exports = async (req, res) => {
             <div style="font-size:16px; font-weight:700; letter-spacing:0.3px;">Uttarakhand State Authority for Minority Education</div>
           </div>
           <div style="padding:28px 24px; text-align:center; color:#1f2937;">
-            <img src="https://usame.uk.gov.in/wp-content/uploads/2026/09/WhatsApp-Image-2026-08-27-at-1.57.26-PM.jpeg" alt="USAME" style="height:56px; width:auto; margin-bottom:12px;">
+            <img src="https://usame.vercel.app/logo.jpeg" alt="USAME" style="height:56px; width:auto; margin-bottom:12px;">
             <h2 style="margin:0 0 18px 0; font-size:20px; font-weight:700; color:#111827;">Verify Your Email Address</h2>
             <hr style="border:none; border-top:1px solid #e5e7eb; margin:16px 0 22px 0;">
             <p style="margin:0 0 18px 0; font-size:14px; color:#4b5563; line-height:1.6;">
