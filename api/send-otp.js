@@ -43,11 +43,37 @@ module.exports = async (req, res) => {
       auth: { user: smtpUser, pass: smtpPass },
     });
 
+    const htmlBody = `
+      <div style="background:#f3f4f6; padding:30px 15px; font-family:Arial, sans-serif;">
+        <div style="max-width:520px; margin:0 auto; background:#ffffff; border-radius:8px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+          <div style="background:#005a4e; padding:22px 20px; text-align:center; color:#ffffff;">
+            <div style="font-size:16px; font-weight:700; letter-spacing:0.3px;">Uttarakhand State Authority for Minority Education</div>
+          </div>
+          <div style="padding:28px 24px; text-align:center; color:#1f2937;">
+            <img src="https://usame.uk.gov.in/wp-content/uploads/2026/09/WhatsApp-Image-2026-08-27-at-1.57.26-PM.jpeg" alt="USAME" style="height:56px; width:auto; margin-bottom:12px;">
+            <h2 style="margin:0 0 18px 0; font-size:20px; font-weight:700; color:#111827;">Verify Your Email Address</h2>
+            <hr style="border:none; border-top:1px solid #e5e7eb; margin:16px 0 22px 0;">
+            <p style="margin:0 0 18px 0; font-size:14px; color:#4b5563; line-height:1.6;">
+              Verify your email to finish signing up with <strong>Uttarakhand State Authority for Minority Education</strong>. Use the following verification code:
+            </p>
+            <div style="font-size:32px; font-weight:800; letter-spacing:6px; color:#005a4e; margin:18px 0;">${otp}</div>
+            <p style="margin:14px 0 0 0; font-size:13px; color:#6b7280;">
+              This verification code is valid for 10 minutes.
+            </p>
+          </div>
+          <div style="background:#f9fafb; padding:14px 20px; text-align:center; font-size:12px; color:#6b7280; border-top:1px solid #e5e7eb;">
+            For any further queries, visit <a href="https://usame.uk.gov.in/" style="color:#005a4e; text-decoration:none; font-weight:600;">usame.uk.gov.in</a>
+          </div>
+        </div>
+      </div>
+    `;
+
     await transporter.sendMail({
-      from: `"USAME Uttarakhand" <${smtpUser}>`,
+      from: `"Uttarakhand State Authority for Minority Education" <${smtpUser}>`,
       to: email.trim(),
-      subject: 'USAME Registration Email OTP Verification',
-      text: `Your 6-digit OTP for USAME registration is: ${otp}\n\nThis OTP is valid for 10 minutes.`,
+      subject: 'Verify Your Email Address - USAME',
+      text: `Your 6-digit OTP for Uttarakhand State Authority for Minority Education is: ${otp}\n\nThis OTP is valid for 10 minutes.`,
+      html: htmlBody,
     });
 
     return res.status(200).json({
