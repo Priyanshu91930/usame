@@ -22,10 +22,29 @@ module.exports = async (req, res) => {
     return res.status(405).json({ success: false, message: 'Method not allowed' });
   }
 
-  const { email } = req.body || {};
+  const { email, purpose } = req.body || {};
   if (!email || typeof email !== 'string' || !email.includes('@')) {
     return res.status(400).json({ success: false, message: 'Valid email is required.' });
   }
+
+  const templates = {
+    login: {
+      subject: 'Login Verification OTP - USAME',
+      heading: 'Login Verification Code',
+      desc: 'Use the following 6-digit OTP to verify your login to <strong>Uttarakhand State Authority for Minority Education</strong>:',
+    },
+    reset: {
+      subject: 'Password Reset OTP - USAME',
+      heading: 'Reset Your Password',
+      desc: 'We received a request to reset your password for <strong>Uttarakhand State Authority for Minority Education</strong>. Use the following OTP to set a new password:',
+    },
+    register: {
+      subject: 'Verify Your Email Address - USAME',
+      heading: 'Verify Your Email Address',
+      desc: 'Verify your email to finish signing up with <strong>Uttarakhand State Authority for Minority Education</strong>. Use the following verification code:',
+    },
+  };
+  const tpl = templates[purpose] || templates.register;
 
   const smtpUser = process.env.SMTP_USER;
   const smtpPass = process.env.SMTP_PASS;
@@ -51,10 +70,10 @@ module.exports = async (req, res) => {
           </div>
           <div style="padding:28px 24px; text-align:center; color:#1f2937;">
             <img src="https://usame.vercel.app/logo.jpeg" alt="USAME" style="height:56px; width:auto; margin-bottom:12px;">
-            <h2 style="margin:0 0 18px 0; font-size:20px; font-weight:700; color:#111827;">Verify Your Email Address</h2>
+            <h2 style="margin:0 0 18px 0; font-size:20px; font-weight:700; color:#111827;">${tpl.heading}</h2>
             <hr style="border:none; border-top:1px solid #e5e7eb; margin:16px 0 22px 0;">
             <p style="margin:0 0 18px 0; font-size:14px; color:#4b5563; line-height:1.6;">
-              Verify your email to finish signing up with <strong>Uttarakhand State Authority for Minority Education</strong>. Use the following verification code:
+              ${tpl.desc}
             </p>
             <div style="font-size:32px; font-weight:800; letter-spacing:6px; color:#005a4e; margin:18px 0;">${otp}</div>
             <p style="margin:14px 0 0 0; font-size:13px; color:#6b7280;">
@@ -71,7 +90,7 @@ module.exports = async (req, res) => {
     await transporter.sendMail({
       from: `"Uttarakhand State Authority for Minority Education" <${smtpUser}>`,
       to: email.trim(),
-      subject: 'Verify Your Email Address - USAME',
+      subject: tpl.subject,
       text: `Your 6-digit OTP for Uttarakhand State Authority for Minority Education is: ${otp}\n\nThis OTP is valid for 10 minutes.`,
       html: htmlBody,
     });
